@@ -2,7 +2,8 @@ package com.nt.config;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
 
@@ -13,13 +14,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class JwtProvider {
 
     private final SecretKey key = Keys.hmacShaKeyFor(
             JwtConstant.SECRET_KEY.getBytes()
     );
 
-    private String generateToken(Authentication auth, Long userId){
+    public String generateToken(Authentication auth, Long userId){
         Collection<? extends GrantedAuthority> authorities = auth.getAuthorities();
         String roles = populateAuthorities(authorities);
         String jwt = Jwts.builder()
