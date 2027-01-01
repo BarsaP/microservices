@@ -27,7 +27,8 @@ public class UserController {
         return ResponseEntity.ok(userById);
     }
     @GetMapping()
-    public ResponseEntity<List<UserDTO>> getAllUsers(){
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ResponseEntity<List<UserDTO>> getUsers() throws Exception{
+        List<UserDTO> users = userService.getAllUsers();
+        return ResponseEntity.ok(users);
     }
 }
