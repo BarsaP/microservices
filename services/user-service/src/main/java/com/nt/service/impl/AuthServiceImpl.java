@@ -96,4 +96,9 @@ public class AuthServiceImpl implements AuthService {
         authResponse.setMessage("Registered Successfully!");
         return authResponse;
     }
+    
+    /*
+     * 1. Load user by email
+     * 2. 
+     * */
 }

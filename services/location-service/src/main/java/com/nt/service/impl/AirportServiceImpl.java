@@ -83,10 +83,4 @@ public class AirportServiceImpl implements AirportService {
                 .map(AirportMapper::toResponse)
                 .collect(Collectors.toList());
     }
-    @Override
-    public List<AirportResponse> getAirportByCityName(Long cityId) {
-        return airportRepository.findByCityId(cityId).stream()
-                .map(AirportMapper::toResponse)
-                .collect(Collectors.toList());
-    }
 }
